@@ -729,7 +729,7 @@ static int avf_read_header(AVFormatContext *s)
         av_log(ctx, AV_LOG_INFO, "AVFoundation video devices:\n");
         for (AVCaptureDevice *device in devices) {
             const char *name = [[device localizedName] UTF8String];
-			name = "dummy-device";	// トラブル再現用
+//			name = "dummy-device";	// トラブル再現用
             index            = [devices indexOfObject:device];
             av_log(ctx, AV_LOG_INFO, "[%d] %s(Camera)\n", index, name);
             index++;
